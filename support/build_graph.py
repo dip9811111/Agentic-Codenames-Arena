@@ -246,7 +246,10 @@ class MyGraph:
             clue_number = state['human_clue_number']
             answer = create_fake_tool_call(clue_, clue_number)
         else:
-            llm_with_tools = boss.model.bind_tools(boss_agent_tools, tool_choice="ChooseWord")
+            if boss.model_name == "claude-sonnet-4-5-20250929":
+                llm_with_tools = boss.model.bind_tools(boss_agent_tools)
+            else:
+                llm_with_tools = boss.model.bind_tools(boss_agent_tools, tool_choice="ChooseWord")
             answer = await llm_with_tools.ainvoke(new_message)
 
         logger.info(f"[RED BOSS ANSWER]: {answer}")
@@ -502,7 +505,10 @@ class MyGraph:
             clue_number = state['human_clue_number']
             answer = create_fake_tool_call(clue_, clue_number)
         else:
-            llm_with_tools = boss.model.bind_tools(boss_agent_tools, tool_choice="ChooseWord")
+            if boss.model_name == "claude-sonnet-4-5-20250929":
+                llm_with_tools = boss.model.bind_tools(boss_agent_tools)
+            else:
+                llm_with_tools = boss.model.bind_tools(boss_agent_tools, tool_choice="ChooseWord")
             answer = await llm_with_tools.ainvoke(new_message)
 
         logger.info(f"[BLUE BOSS ANSWER] : {answer}")
@@ -1402,7 +1408,9 @@ class MyGraph:
 
             elif isinstance(msg, AIMessageChunk):
                 # Handle OpenAI format (both reasoning and text)
-                if (msg.response_metadata.get('model_provider') == "openai" and isinstance(msg.content, list)) or (msg.response_metadata.get('model_provider') == "google_genai" and isinstance(msg.content, list)):
+                logger.info(f"Chunk: {msg}")
+                model_provider = msg.response_metadata.get('model_provider')
+                if (model_provider in ["openai", "google_genai", "anthropic"] and isinstance(msg.content, list)):
                     for item in msg.content:
                         if not isinstance(item, dict):
                             continue
@@ -1448,25 +1456,12 @@ class MyGraph:
                                 previous_message_is_reasoning = True
                                 yield messages, self.guessed_words, self.board, self.chat_history, self.winners
 
-                        # Handle google reasoning content
+                        # Handle Google and Anthropic thinking content
                         elif item_type == 'thinking':
                             # reasoning_text = ""
                             reasoning_text = item.get('thinking', [])
 
-                            # new_reasoning = item.get('thinking', [])
-                            # for summary_item in summary:
-                            #     if isinstance(summary_item, dict) and summary_item.get('type') == 'summary_text':
-                            #         text = summary_item.get('text', '')
-                            #         item_index = summary_item.get('index')
-                            #         if text:
-                            #             reasoning_text += text
-
                             if reasoning_text:
-                                # Check if reasoning index changed (new step)
-                                # if last_reasoning_index is not None and item_index != last_reasoning_index:
-                                #     reasoning_text = "\n\n" + reasoning_text
-
-                                # last_reasoning_index = item_index
 
                                 # Create or update reasoning message
                                 if final_msg == "" or last_message_sender != current_sender or not previous_message_is_reasoning:

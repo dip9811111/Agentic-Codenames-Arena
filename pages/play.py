@@ -339,13 +339,15 @@ with gr.Blocks(fill_width=True) as demo:
         if winner_and_score is None or game is None:
             logger.error(f"Winner state: {winner_and_score}")
             return gr.Button(visible=True)
+        else:
+            return gr.Button(visible=False)
 
     def send_to_database(game, winner_and_score):
 
         """Save game results to database"""
         if winner_and_score is None or game is None:
             return
-        
+
         winner_team = winner_and_score[0]
         scores = winner_and_score[1]
         reason = winner_and_score[2] if len(winner_and_score) > 2 else None
@@ -374,7 +376,7 @@ with gr.Blocks(fill_width=True) as demo:
         except Exception as e:
             logger.info(f"\n❌ Error saving game to database: {e}")
             logger.info(f"{'='*50}\n")
-            
+
 
     # Event handlers
     start_btn.click(

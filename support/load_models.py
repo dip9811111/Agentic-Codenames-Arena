@@ -49,14 +49,25 @@ def create_model(model_name: str, api_keys: dict):
 
     # Anthropic models
     elif model_name.startswith("claude-"):
-        return ChatAnthropic(
-            model=model_name,
-            temperature=0,
-            timeout=None,
-            max_retries=1,
-            streaming=True,
-            api_key=api_keys['ANTHROPIC_API_KEY']
-        )
+        if model_name in ["claude-sonnet-4-5-20250929", "claude-3-7-sonnet-20250219"]:
+            return ChatAnthropic(
+                model=model_name,
+                temperature=1,
+                timeout=None,
+                max_retries=1,
+                streaming=True,
+                api_key=api_keys['ANTHROPIC_API_KEY'],
+                thinking={"type": "enabled", "budget_tokens": 500},
+            )
+        else:
+            return ChatAnthropic(
+                model=model_name,
+                temperature=0,
+                timeout=None,
+                max_retries=1,
+                streaming=True,
+                api_key=api_keys['ANTHROPIC_API_KEY']
+            )
 
     elif model_name in ["openai/gpt-oss-120b", "deepseek-ai/DeepSeek-V3.1", "Qwen/Qwen3-235B-A22B-Instruct-2507", "openai/gpt-oss-20b", "moonshotai/Kimi-K2-Thinking", "deepseek-ai/DeepSeek-R1"]:
         provider_dict = {
