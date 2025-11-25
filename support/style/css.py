@@ -444,6 +444,14 @@ stats_css = """
 css = """
 /* ==================== COMPACT HEADER ==================== */
 
+:root {
+    color-scheme: dark !important;
+}
+
+.gradio-container {
+    color-scheme: dark !important;
+}
+
 .app.svelte-18evea3.svelte-18evea3{
     padding: 0.5rem;    
 }

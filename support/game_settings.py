@@ -238,6 +238,52 @@ document.addEventListener('DOMContentLoaded', function() {
 
 JS = r"""
 function initCarousel() {
+
+    function forceDarkMode() {
+        // Set dark mode on the root elements
+        const gradioContainer = document.querySelector('.gradio-container');
+        if (gradioContainer) {
+            gradioContainer.classList.add('dark');
+            gradioContainer.setAttribute('data-theme', 'dark');
+        }
+        
+        // Set dark mode on document root
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
+        
+        // Set dark mode on body
+        document.body.setAttribute('data-theme', 'dark');
+        document.body.classList.add('dark');
+        
+        // Force dark color scheme
+        const style = document.createElement('style');
+        style.textContent = `
+            :root {
+                color-scheme: dark !important;
+            }
+            .gradio-container {
+                color-scheme: dark !important;
+            }
+            body {
+                background-color: #0b0f19 !important;
+                color: #ffffff !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    // Apply dark mode immediately
+    forceDarkMode();
+    
+    // Also apply after DOM is fully loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', forceDarkMode);
+    }
+    
+    // Re-apply dark mode when Gradio updates the DOM
+    const observer = new MutationObserver(forceDarkMode);
+    observer.observe(document.body, { childList: true, subtree: true });
+    
     // --- Carousel setup ---
     function waitForElements(selectors, callback) {
         const interval = setInterval(() => {
@@ -448,3 +494,16 @@ ALL_MODELS = sorted({
     for preset in TEAM_MODEL_PRESETS.values()
     for model in ([preset["boss"], preset["captain"]] + preset["players"])
 })
+
+
+# Custom header HTML
+custom_header = """
+<div class="custom-navbar">
+    <div class="navbar-title">🕵️ Agentic Codenames</div>
+    <div class="navbar-links">
+        <a href="#" class="nav-link active" data-tab-id="home_id">Home</a>
+        <a href="#" class="nav-link" data-tab-id="play_id">Play</a>
+        <a href="#" class="nav-link" data-tab-id="stats_id">Stats</a>
+    </div>
+</div>
+"""
