@@ -57,7 +57,7 @@ def create_model(model_name: str, api_keys: dict):
                 max_retries=1,
                 streaming=True,
                 api_key=api_keys['ANTHROPIC_API_KEY'],
-                thinking={"type": "enabled", "budget_tokens": 500},
+                thinking={"type": "enabled", "budget_tokens": 1024},
             )
         else:
             return ChatAnthropic(
