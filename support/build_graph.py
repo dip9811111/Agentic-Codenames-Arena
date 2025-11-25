@@ -1408,7 +1408,7 @@ class MyGraph:
 
             elif isinstance(msg, AIMessageChunk):
                 # Handle OpenAI format (both reasoning and text)
-                logger.info(f"Chunk: {msg}")
+
                 model_provider = msg.response_metadata.get('model_provider')
                 if (model_provider in ["openai", "google_genai", "anthropic"] and isinstance(msg.content, list)):
                     for item in msg.content:
