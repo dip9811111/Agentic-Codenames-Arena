@@ -1241,6 +1241,7 @@ strong {
     margin-right: 1%;
     width: 98%;
     flex-direction: row;
+    max-height: 750px;
 }
 
 /* Board Column - FIXED IMAGE DISPLAY */
