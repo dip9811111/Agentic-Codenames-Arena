@@ -278,6 +278,7 @@ with gr.Blocks(fill_width=True) as demo:
 
     def update_api_key_inputs(red_team, blue_team):
         """Update visibility and state of API key inputs based on team selection."""
+
         required_teams = get_required_teams(red_team, blue_team)
 
         # Return visibility states for each team's API input
@@ -315,8 +316,6 @@ with gr.Blocks(fill_width=True) as demo:
         accumulated_messages = list(messages) if messages else []
         async for new_msg, guessed, updated_board, updated_chat_history, winners in graph.stream_graph(user_msg, messages, players, board, dropdown, guessed, chat_history, is_human_playing, turn):
 
-            logger.error(f"Winners: {winners}")
-
             if len(new_msg) > len(accumulated_messages):
                 # Add only the new messages that weren't there before
                 accumulated_messages = list(new_msg)
@@ -328,16 +327,20 @@ with gr.Blocks(fill_width=True) as demo:
             feed_html = format_messages_as_feed(accumulated_messages, players, winners)
             yield feed_html, guessed, messages, updated_board, updated_chat_history, winners
 
-    def update_plot(guessed_words, board, previous_bord_img):
+    def update_plot(guessed_words, board, game_state):
+        # Don't update if no game is active
+        if game_state is None:
+            return gr.update()  # No update
+        
         if not guessed_words or not board:
-            return previous_bord_img
+            return gr.update()  # No update
+            
         logger.info(f"Calling update_plot: {guessed_words}")
         board_img = plot_game_board_with_guesses(board, guessed_words)
         return board_img
 
     def deactivate_send(game, winner_and_score):
         if winner_and_score is None or game is None:
-            logger.error(f"Winner state: {winner_and_score}")
             return gr.Button(visible=True)
         else:
             return gr.Button(visible=False)
@@ -482,7 +485,7 @@ with gr.Blocks(fill_width=True) as demo:
 
     guessed_words_state.change(
         fn=update_plot,
-        inputs=[guessed_words_state, board_state, board_plot],
+        inputs=[guessed_words_state, board_state, game_state],  # Remove board_plot from inputs
         outputs=[board_plot]
     )
 

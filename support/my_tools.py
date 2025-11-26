@@ -39,24 +39,6 @@ async def load_tools():
     return boss_agent_tools, captain_agent_tools
 
 
-# boss_client = MultiServerMCPClient(
-#     {
-#         "BossServer": {
-#             "url": "http://localhost:8000/mcp",
-#             "transport": "streamable_http",
-#         }
-#     }
-# )
-
-# captain_client = MultiServerMCPClient(
-#     {
-#         "CaptainServer": {
-#             "url": "http://localhost:8001/mcp",
-#             "transport": "streamable_http",
-#         }
-#     }
-# )
-
 boss_client = MultiServerMCPClient(
     {
         "BossServer": {

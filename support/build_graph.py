@@ -11,6 +11,7 @@ from langgraph.prebuilt import ToolNode
 from support.log_manager import logger
 from support.my_tools import captain_agent_tools, boss_agent_tools
 from support.tools.boss_agent_tools import create_fake_tool_call
+from support.tools.captain_agent_tools import create_agent_fake_tool_call
 from support.prompts import captain_agent_system_prompt, player_agent_system_prompt, boss_agent_system_prompt
 from typing import Annotated, List, Literal, Optional
 from typing_extensions import TypedDict
@@ -38,6 +39,11 @@ class State(TypedDict):
     end_round: bool
     winner_and_score: tuple
 
+    red_boss_is_called_counter: int
+    blue_boss_is_called_counter: int
+    red_captain_is_called_counter: int
+    blue_captain_is_called_counter: int
+
 
 class MyGraph:
     def __init__(self):
@@ -64,6 +70,8 @@ class MyGraph:
         builder.add_node("red_captain", self.red_captain)
         builder.add_node("red_agent_1", self.red_agent_1)
         builder.add_node("red_agent_2", self.red_agent_2)
+        builder.add_node("red_boss_is_called", self.red_boss_is_called)
+        builder.add_node("red_captain_is_called", self.red_captain_is_called)
 
         # Tool nodes
         choose_word_tool = ToolNode(tools=[boss_agent_tools[0]])
@@ -84,10 +92,11 @@ class MyGraph:
             self.boss_choice,
             {
                 "choose_word_tool": "choose_word_tool",
-                "red_boss": "red_boss",
+                "red_boss_is_called": "red_boss_is_called",
             },
         )
-        # builder.add_edge("red_boss", "choose_word_tool")
+
+        builder.add_edge("red_boss_is_called", "red_boss")
         builder.add_edge("choose_word_tool", "red_captain")
 
         builder.add_conditional_edges(
@@ -97,10 +106,11 @@ class MyGraph:
                 "final_choice": "final_choice",
                 "transfer_to_agent_1": "transfer_to_agent_1",
                 "transfer_to_agent_2": "transfer_to_agent_2",
-                "red_captain": "red_captain",
+                "red_captain_is_called": "red_captain_is_called",
             },
         )
 
+        builder.add_edge("red_captain_is_called", "red_captain")
         builder.add_edge("transfer_to_agent_1", "red_agent_1")
         builder.add_edge("transfer_to_agent_2", "red_agent_2")
         builder.add_edge("red_agent_1", "red_captain")
@@ -119,6 +129,8 @@ class MyGraph:
         builder.add_node("blue_captain", self.blue_captain)
         builder.add_node("blue_agent_1", self.blue_agent_1)
         builder.add_node("blue_agent_2", self.blue_agent_2)
+        builder.add_node("blue_boss_is_called", self.blue_boss_is_called)
+        builder.add_node("blue_captain_is_called", self.blue_captain_is_called)
 
         # Tool nodes
         choose_word_tool = ToolNode(tools=[boss_agent_tools[0]])
@@ -139,10 +151,11 @@ class MyGraph:
             self.boss_choice,
             {
                 "choose_word_tool": "choose_word_tool",
-                "blue_boss": "blue_boss",
+                "blue_boss_is_called": "blue_boss_is_called",
             },
         )
-        # builder.add_edge("blue_boss", "choose_word_tool")
+
+        builder.add_edge("blue_boss_is_called", "blue_boss")
         builder.add_edge("choose_word_tool", "blue_captain")
 
         builder.add_conditional_edges(
@@ -152,10 +165,11 @@ class MyGraph:
                 "final_choice": "final_choice",
                 "transfer_to_agent_1": "transfer_to_agent_1",
                 "transfer_to_agent_2": "transfer_to_agent_2",
-                "blue_captain": "blue_captain",
+                "blue_captain_is_called": "blue_captain_is_called",
             },
         )
 
+        builder.add_edge("blue_captain_is_called", "blue_captain")
         builder.add_edge("transfer_to_agent_1", "blue_agent_1")
         builder.add_edge("transfer_to_agent_2", "blue_agent_2")
         builder.add_edge("blue_agent_1", "blue_captain")
@@ -320,7 +334,13 @@ class MyGraph:
         llm_with_tools = captain.model.bind_tools(
             captain_agent_tools,
         )
-        answer = await llm_with_tools.ainvoke(new_message)
+
+        if state['red_captain_is_called_counter'] > 4:
+            logger.info("Creating fake answer to stop loop")
+            answer = create_agent_fake_tool_call()
+        else:
+            logger.info(f"red_captain_is_called_counter: {state['red_captain_is_called_counter']}")
+            answer = await llm_with_tools.ainvoke(new_message)
 
         logger.info(f"[RED CAPTAIN ANSWER]: {answer}")
         logger.info("°°°"*50)
@@ -576,7 +596,13 @@ class MyGraph:
         llm_with_tools = captain.model.bind_tools(
             captain_agent_tools,
         )
-        answer = await llm_with_tools.ainvoke(new_message)
+
+        if state['blue_captain_is_called_counter'] > 4:
+            logger.info("Creating fake answer to stop loop")
+            answer = create_agent_fake_tool_call()
+        else:
+            logger.info(f"blue_captain_is_called_counter: {state['blue_captain_is_called_counter']}")
+            answer = await llm_with_tools.ainvoke(new_message)
 
         logger.info(f"[BLUE CAPTAIN ANSWER] : {answer}")
         logger.info("°°°"*50)
@@ -716,6 +742,38 @@ class MyGraph:
 
         return {
             "turn": turn+1
+        }
+
+    def red_boss_is_called(self, state: State):
+        """Update turn counter"""
+        _counter = state.get("red_boss_is_called_counter", 1)
+
+        return {
+            "red_boss_is_called_counter": _counter+1
+        }
+
+    def blue_boss_is_called(self, state: State):
+        """Update turn counter"""
+        _counter = state.get("blue_boss_is_called_counter", 1)
+
+        return {
+            "blue_boss_is_called_counter": _counter+1
+        }
+
+    def red_captain_is_called(self, state: State):
+        """Update turn counter"""
+        _counter = state.get("red_captain_is_called_counter", 1)
+
+        return {
+            "red_captain_is_called_counter": _counter+1
+        }
+
+    def blue_captain_is_called(self, state: State):
+        """Update turn counter"""
+        _counter = state.get("blue_captain_is_called_counter", 1)
+
+        return {
+            "blue_captain_is_called_counter": _counter+1
         }
 
     def judge(self, state: State):
@@ -1074,7 +1132,7 @@ class MyGraph:
             logger.warning("[WARNING] NESSUN TOOL E' STATO RICHIAMATO, TORNIAMO DAL BOSS")
             current_team = state['current_team']
             logger.info(f"[CURRENT TEAM: {current_team}]")
-            return f"{current_team}_boss"
+            return f"{current_team}_boss_is_called"
 
     def should_continue(self, state: State) -> str:
         """Determine whether to continue to tools or return a final answer."""
@@ -1099,7 +1157,7 @@ class MyGraph:
             logger.warning("[WARNING] NESSUN TOOL E' STATO RICHIAMATO, TORNIAMO DAL CAPITANO")
             current_team = state['current_team']
             logger.info(f"[CURRENT TEAM: {current_team}]")
-            return f"{current_team}_captain"
+            return f"{current_team}_captain_is_called"
 
     def _convert_to_string(self, value):
         """Helper to convert any value to string"""
@@ -1247,7 +1305,11 @@ class MyGraph:
             "teams_reviewed": [],
             "history_guessed_words": guessed_words,
             "end_round": False,
-            "winner_and_score": None
+            "winner_and_score": None,
+            "red_boss_is_called_counter": 0,
+            "blue_boss_is_called_counter": 0,
+            "red_captain_is_called_counter": 0,
+            "blue_captain_is_called_counter": 0,
         }
 
         final_msg = ""

@@ -1,10 +1,17 @@
 import io
 import markdown
+
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+import os
 import regex
+import tempfile
+import uuid
 
 from PIL import Image
+from support.log_manager import logger
 
 
 def display_model_name(model_name):
@@ -369,123 +376,13 @@ def format_game_history_html(game_history):
     return "".join(games_html)
 
 
-def plot_game_board(board):
-    """
-    Create a single combined visualization showing words with their color-coded backgrounds.
-    Each card displays the word in white text on a colored background (red, blue, beige, black).
-    """
-    # Color mapping
-    color_map = {
-        'red': '#dc3545',
-        'blue': '#0d6efd',
-        'neutral': '#d4c5b9',  # beige
-        'killer': '#212529'     # black
-    }
-
-    # Get word-color pairs and arrange in 5x5 grid
-    word_color_pairs = board.get('word_color_pairs', [])
-    if len(word_color_pairs) < 25:
-        word_color_pairs = word_color_pairs + [("???", 'neutral')] * (25 - len(word_color_pairs))
-
-    # Create figure with specific size
-    fig, ax = plt.subplots(figsize=(12, 12))
-    ax.set_xlim(-0.5, 4.5)
-    ax.set_ylim(-0.5, 4.5)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.axis('off')
-    ax.set_aspect('equal')
-
-    # Draw grid of cards
-    idx = 0
-    for i in range(5):
-        for j in range(5):
-            if idx >= len(word_color_pairs):
-                break
-
-            word, color = word_color_pairs[idx]
-            bg_color = color_map.get(color, '#e9ecef')
-
-            # Draw card background with rounded corners effect
-            rect = mpatches.FancyBboxPatch(
-                (j - 0.48, i - 0.48), 0.96, 0.96,
-                boxstyle="round,pad=0.02",
-                facecolor=bg_color,
-                edgecolor='#495057',
-                linewidth=2.5,
-                zorder=1
-            )
-            ax.add_patch(rect)
-
-            # Add word text in white
-            # Adjust font size based on word length
-            word_length = len(word)
-            if word_length > 12:
-                fontsize = 13
-            elif word_length > 8:
-                fontsize = 15
-            else:
-                fontsize = 17
-
-            ax.text(
-                j, i, word,
-                ha="center", va="center",
-                fontsize=fontsize,
-                fontweight='bold',
-                color='white',
-                zorder=2,
-                wrap=True
-            )
-
-            idx += 1
-
-    plt.gca().invert_yaxis()
-
-    # Add title with starting team info
-    starting_team = board.get('starting_team', 'red')
-    title_color = color_map[starting_team]
-
-    fig.suptitle(
-        f'{starting_team.upper()} TEAM STARTS',
-        fontsize=18,
-        fontweight='bold',
-        color=title_color,
-        y=0.98
-    )
-
-    # Add legend
-    legend_elements = [
-        mpatches.Patch(facecolor=color_map['red'], edgecolor='#495057', label='Red Team'),
-        mpatches.Patch(facecolor=color_map['blue'], edgecolor='#495057', label='Blue Team'),
-        mpatches.Patch(facecolor=color_map['neutral'], edgecolor='#495057', label='Neutral'),
-        mpatches.Patch(facecolor=color_map['killer'], edgecolor='#495057', label='Killer ☠️')
-    ]
-    ax.legend(
-        handles=legend_elements,
-        loc='upper center',
-        bbox_to_anchor=(0.5, -0.02),
-        ncol=4,
-        frameon=True,
-        fancybox=True,
-        shadow=True,
-        fontsize=11
-    )
-
-    plt.tight_layout()
-
-    # Save to buffer
-    buf = io.BytesIO()
-    plt.savefig(buf, format="png", bbox_inches="tight", dpi=120, facecolor='white')
-    buf.seek(0)
-    plt.close(fig)
-
-    return Image.open(buf)
-
-
 def plot_game_board_with_guesses(board, guessed_words=None):
     """
     Plot the game board with crosses or marks over guessed words.
     """
+
+    logger.info(f"Board: {board}")
+    logger.info(f"Guessed words: {guessed_words}")
 
     color_map = {
         'red': '#dc3545',
@@ -499,7 +396,9 @@ def plot_game_board_with_guesses(board, guessed_words=None):
     if len(word_color_pairs) < 25:
         word_color_pairs += [("???", 'neutral')] * (25 - len(word_color_pairs))
 
-    fig, ax = plt.subplots(figsize=(12, 12))
+    # Create a new figure explicitly (don't rely on global state)
+    fig = plt.figure(figsize=(12, 12))
+    ax = fig.add_subplot(111)
     ax.set_xlim(-0.5, 4.5)
     ax.set_ylim(-0.5, 4.5)
     ax.axis('off')
@@ -514,7 +413,6 @@ def plot_game_board_with_guesses(board, guessed_words=None):
             word, color = word_color_pairs[idx]
             bg_color = color_map.get(color, '#e9ecef')
 
-            # Draw card background
             rect = mpatches.FancyBboxPatch(
                 (j - 0.48, i - 0.48), 0.96, 0.96,
                 boxstyle="round,pad=0.02",
@@ -525,7 +423,6 @@ def plot_game_board_with_guesses(board, guessed_words=None):
             )
             ax.add_patch(rect)
 
-            # Add word
             ax.text(
                 j, i, word,
                 ha="center", va="center",
@@ -536,7 +433,6 @@ def plot_game_board_with_guesses(board, guessed_words=None):
                 wrap=True
             )
 
-            # If word was guessed, overlay a cross
             if word in guessed_words:
                 ax.plot(
                     [j - 0.4, j + 0.4], [i - 0.4, i + 0.4],
@@ -549,7 +445,7 @@ def plot_game_board_with_guesses(board, guessed_words=None):
 
             idx += 1
 
-    plt.gca().invert_yaxis()
+    ax.invert_yaxis()
     starting_team = board.get('starting_team', 'red')
     title_color = color_map[starting_team]
 
@@ -561,9 +457,26 @@ def plot_game_board_with_guesses(board, guessed_words=None):
         y=0.98
     )
 
-    plt.tight_layout()
-    buf = io.BytesIO()
-    plt.savefig(buf, format="png", bbox_inches="tight", dpi=120, facecolor='white')
-    buf.seek(0)
-    plt.close(fig)
-    return Image.open(buf)
+    fig.tight_layout()
+
+    # Create a unique temporary file for this specific request
+    temp_file = tempfile.NamedTemporaryFile(delete=False, suffix='.png', prefix=f'board_{uuid.uuid4().hex}_')
+    temp_filename = temp_file.name
+    temp_file.close()
+
+    try:
+        # Save to the unique temporary file
+        fig.savefig(temp_filename, format="png", bbox_inches="tight", dpi=120, facecolor='white')
+        plt.close(fig)  # Close the figure immediately
+
+        # Load the image from the file
+        img = Image.open(temp_filename)
+        img.load()  # Load into memory
+
+        return img
+    finally:
+        # Clean up the temporary file
+        try:
+            os.unlink(temp_filename)
+        except:
+            pass

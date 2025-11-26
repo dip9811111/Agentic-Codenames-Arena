@@ -1854,7 +1854,7 @@ strong {
     margin-bottom: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     transition: transform 0.2s, box-shadow 0.2s;
-    border-left: 4px solid #e0e0e0;
+    border-left: 8px solid #e0e0e0;
 }
 
 .message_card:hover {
@@ -1908,9 +1908,17 @@ strong {
     padding-left: 52px;
 }
 
-.message_content li,
-.message_content code {
+.message_content,
+.message_content * {
     color: black;
+}
+
+.message_content think{
+    font-style: italic;
+}
+
+.message_content .prose * {
+    color: #000000 !important;
 }
 
 .message_thinking {
@@ -2247,7 +2255,7 @@ final_css = navbar_css + stats_css + css + """
     margin-bottom: 16px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     transition: transform 0.2s, box-shadow 0.2s;
-    border-left: 4px solid #e0e0e0;
+    border-left: 8px solid #e0e0e0;
 }
 
 .message_card:hover {
