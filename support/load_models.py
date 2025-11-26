@@ -86,7 +86,8 @@ def create_model(model_name: str, api_keys: dict):
             streaming=True,
             temperature=0,
             top_p=0,
-            huggingfacehub_api_token=api_keys['HUGGINGFACEHUB_API_TOKEN']
+            huggingfacehub_api_token=api_keys['HUGGINGFACEHUB_API_TOKEN'],
+            max_new_tokens=1600
         )
 
         return ChatHuggingFace(llm=llm, verbose=True)

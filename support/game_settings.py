@@ -482,7 +482,7 @@ TEAM_MODEL_PRESETS = {
         "players": ["claude-3-5-haiku-20241022", "claude-3-haiku-20240307"]
     },
     "opensource": {
-        "boss": "deepseek-ai/DeepSeek-V3.1",
+        "boss": "moonshotai/Kimi-K2-Thinking",  # "deepseek-ai/DeepSeek-V3.1",
         "captain": "deepseek-ai/DeepSeek-R1",  # "Qwen/Qwen3-235B-A22B-Instruct-2507",
         "players": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
     },
