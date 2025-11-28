@@ -416,6 +416,16 @@ function initCarousel() {
 }
 """
 
+JS_BTN = """
+    () => {
+        // Hide all "Play as Boss" buttons when first message is sent
+        const bossBtns = document.querySelectorAll('.play-as-boss-btn');
+        bossBtns.forEach(btn => {
+            btn.style.display = 'none';
+        });
+    }
+"""
+
 CODENAMES_WORDS = [
     "AGENT", "AFRICA", "AIR", "ALIEN", "ALPS", "AMAZON", "AMBULANCE",
     "AMERICA", "ANGEL", "ANTARCTICA", "APPLE", "ARM", "ATLANTIS", "AUSTRALIA",

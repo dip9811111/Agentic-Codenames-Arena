@@ -1364,13 +1364,13 @@ strong {
 
 .firework::before {
     left: 30%;
-    top: 60%;
+    top: 40%;
     animation-delay: 0s;
 }
 
 .firework::after {
     left: 70%;
-    top: 50%;
+    top: 30%;
     animation-delay: 1s;
 }
 
