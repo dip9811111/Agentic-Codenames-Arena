@@ -5,7 +5,7 @@ APP_DESCRIPTION_HTML = """
         <iframe
             width="560"
             height="315"
-            src="https://www.youtube.com/embed/DKIfJ-j-GEg"
+            src="https://www.youtube.com/embed/E3IvBN8SqdA"
             frameborder="0"
             style="border-radius:12px; width:100%; max-width:560px;"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
