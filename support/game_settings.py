@@ -47,7 +47,7 @@ EXAMPLE_GAME_RULES_HTML = """
 <div style="display: flex; flex-direction: column; gap: 20px;">
     <div>
         <h3>👥 Team Roles</h3>
-        <p>Each team has three members with distinct responsibilities:</p>
+        <p>Each team has four members with distinct responsibilities:</p>
         <ul>
             <li><strong>1 Boss</strong> 🎯: The only player who can see the color-coded board. Provides clues to guide the team.</li>
             <li><strong>1 Captain</strong> 🧭: Coordinates team reasoning, synthesizes suggestions, and makes final word selections.</li>
