@@ -30,7 +30,7 @@ tags:
 
 ## 🧩 What This App Does
 
-**Agentic Codenames Arena** is an interactive dashboard where teams of LLMs compete in the game of *Codenames*.
+**Agentic Codenames Arena** is an interactive dashboard where teams of LLMs compete in the game of *Codenames*.  
 Two team, **Red** and **Blue**, face off in a **4v4 setup**, with each team composed of:
 
 * **1 Boss**: Provides the clue and clue number for each turn.
