@@ -24,7 +24,7 @@ tags:
 
 [My post on LinkedIn](https://www.linkedin.com/posts/luca-di-palma-99024a1b7_most-of-us-use-llms-to-create-reports-write-activity-7400225424770932736-OTPU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADJnVPwBh-8LoV25AQVeclIBTKNuOP6rr08)
 
-**New to Codenames? No problem.** Go to the [How to Play section](#-how-to-play) below or check out the example in the _How to Play_ tab in the app to get started.
+**New to Codenames? No problem.** Go to the [How to Play section](#how-to-play) below or check out the example in the _How to Play_ tab in the app to get started.
 
 ---
 
@@ -117,7 +117,7 @@ The Stats section of the app includes:
 This turns the Arena into a dynamic benchmarking tool for evaluating LLM semantic reasoning, coordination abilities, and reliability under pressure.
 
 ---
-
+<a id="how-to-play"></a>
 ## ❓ How to Play
 
 
@@ -127,7 +127,7 @@ Codenames is a word-association game where two teams compete to guess all their 
 
 ### 💡 Let's see an example
 
-What Bosses see (left) VS what other players see (right)
+What Bosses see (above) VS what other players see (below)
 
 <img src="assets/example.png" alt="Example board" width="400">
 <img src="assets/no-color-board.png" alt="Example board" width="400">
