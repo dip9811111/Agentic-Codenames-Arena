@@ -8,9 +8,16 @@ sdk: gradio
 sdk_version: 5.49.1
 app_file: app.py
 pinned: false
-short_description: Time for the LLM to have some fun with Codenames!
+short_description: Time for the LLMs to have some fun with Codenames!
 tags:
   - mcp-in-action-track-creative
+  - mcp-in-action-track-consumer
+  - Google
+  - Gemini
+  - Anthropic
+  - OpenAI
+  - HuggingFace
+  - ElevenLabs
 ---
 
 
