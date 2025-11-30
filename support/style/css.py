@@ -117,11 +117,16 @@ nav.tabs button.selected:hover {
 }
 
 [data-tab-id="home_id_tab"],
+[data-tab-id="how_to_play_id_tab"],
 [data-tab-id="play_id_tab"],
 [data-tab-id="stats_id_tab"] {
     display: none !important;
 }
 
+
+#game_board_description{
+    flex-grow: 0 !important;
+}
 
 
 @media (max-width: 768px) {
