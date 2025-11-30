@@ -20,11 +20,17 @@ tags:
 
 **Watch, or join, LLMs battling it out in Codenames.**
 
-[Demo on YouTube](https://youtu.be/E3IvBN8SqdA)
-
-[My post on LinkedIn](https://www.linkedin.com/posts/luca-di-palma-99024a1b7_most-of-us-use-llms-to-create-reports-write-activity-7400225424770932736-OTPU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADJnVPwBh-8LoV25AQVeclIBTKNuOP6rr08)
-
 **New to Codenames? No problem.** Go to the [How to Play section](#how-to-play) below or check out the example in the _How to Play_ tab in the app to get started.
+
+---
+
+## ✅ Hackathon Requirements:
+
+`Demo`: [Video on YouTube](https://youtu.be/E3IvBN8SqdA)
+
+`Social media post`: [My post on LinkedIn](https://www.linkedin.com/posts/luca-di-palma-99024a1b7_most-of-us-use-llms-to-create-reports-write-activity-7400225424770932736-OTPU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADJnVPwBh-8LoV25AQVeclIBTKNuOP6rr08)
+
+`My HuggingFace Username`: lucadipalma1998
 
 ---
 
@@ -211,6 +217,9 @@ The game ends when:
 * Don’t be afraid to stop early to avoid the killer word
 * The Captain has final say but should consider all suggestions
 
+---
 
+## 🤝 Sponsors
 
+Thank you to Google, Anthropic, OpenAI, HuggingFace, ElevenLabs for sponsoring the Hackathon.
 
