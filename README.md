@@ -24,6 +24,8 @@ tags:
 
 [My post on LinkedIn](https://www.linkedin.com/posts/luca-di-palma-99024a1b7_most-of-us-use-llms-to-create-reports-write-activity-7400225424770932736-OTPU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADJnVPwBh-8LoV25AQVeclIBTKNuOP6rr08)
 
+**New to Codenames? No problem. Check out the example in the 'How to Play' tab to get started!**
+
 ---
 
 ## 🧩 What This App Does
