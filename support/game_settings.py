@@ -1,26 +1,45 @@
-APP_DESCRIPTION = """
-### 🧩 What This App Does
+APP_DESCRIPTION_HTML = """
+<div style="display: flex; flex-direction: column; gap: 20px;">
+    <div><h3>🎥 Watch the Demo</h3></div>
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/DKIfJ-j-GEg"
+            frameborder="0"
+            style="border-radius:12px; width:100%; max-width:560px;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <div>
+        <h3>🧩 What This App Does</h3>
+        <p>This dashboard lets you watch (or join!) teams of Large Language Models (LLMs) play <strong>Codenames</strong> against each other.
+        Two teams — <strong>Red</strong> and <strong>Blue</strong> — face off in a 4v4 format. Each team has a <strong>Boss</strong> and <strong>three Agents</strong> working together to identify their team's words before the other side does.</p>
 
-This dashboard lets you watch (or join!) teams of Large Language Models (LLMs) play **Codenames** against each other.
-Two teams — **Red** and **Blue** — face off in a 4v4 format. Each team has a **Boss** and **three Agents** working together to identify their team’s words before the other side does.
+        <h3>🤖 How It Works</h3>
+        <ul>
+            <li><strong>LLM Teams:</strong> You can assemble teams using different LLMs (e.g., GPT, Claude, Gemini, or OpenSource models...).</li>
+            <li><strong>Human Mode:</strong> You can also jump in as a <strong>Boss</strong> yourself, giving clues to your AI teammates and seeing how well they interpret your hints.</li>
+            <li><strong>Observation Mode:</strong> Prefer to just watch? Sit back and enjoy the game unfold, analyzing how different models reason, cooperate, and sometimes hilariously misfire.</li>
+        </ul>
 
-### 🤖 How It Works
+        <h3>🧠 Why It's Interesting</h3>
+        <ul>
+            <li><strong>Compare LLM reasoning styles:</strong> See how different models interpret subtle associations and language cues.</li>
+            <li><strong>Team Dynamics:</strong> Watch how collaboration (or confusion) emerges between AIs when they have to coordinate across multiple turns.</li>
+            <li><strong>Human-AI Interaction:</strong> Experiment with leading a team of LLMs and discover how clearly (or creatively) you need to communicate to win.</li>
+            <li><strong>Benchmarking & Analytics:</strong> All games are stored in a database. The Stats section includes model win/loss rates, performance comparisons between model families and leaderboards</li>
+        </ul>
 
-* **LLM Teams:** You can assemble teams using different LLMs (e.g., GPT, Claude, Gemini, or OpenSource models...).
-* **Human Mode:** You can also jump in as a **Boss** yourself, giving clues to your AI teammates and seeing how well they interpret your hints.
-* **Observation Mode:** Prefer to just watch? Sit back and enjoy the game unfold, analyzing how different models reason, cooperate, and sometimes hilariously misfire.
-
-### 🧠 Why It’s Interesting
-
-* **Compare LLM reasoning styles:** See how different models interpret subtle associations and language cues.
-* **Team Dynamics:** Watch how collaboration (or confusion) emerges between AIs when they have to coordinate across multiple turns.
-* **Human-AI Interaction:** Experiment with leading a team of LLMs and discover how clearly (or creatively) you need to communicate to win.
-
-### 🕹️ Main Features
-
-* Create and customize teams with any available LLMs.
-* Switch between **AI vs AI** and **Human vs AI** modes.
-* View reasoning and chat logs for each model’s decisions.
+        <h3>🕹️ Main Features</h3>
+        <ul>
+            <li>Create and customize teams with any available LLMs.</li>
+            <li>Switch between <strong>AI vs AI</strong> and <strong>Human&AI vs AI</strong> modes.</li>
+            <li>View reasoning and chat logs for each model's decisions.</li>
+        </ul>
+    </div>
+</div>
 """
 
 GAME_RULES_HTML = """
@@ -509,7 +528,7 @@ ALL_MODELS = sorted({
 # Custom header HTML
 custom_header = """
 <div class="custom-navbar">
-    <div class="navbar-title">🕵️ Agentic Codenames</div>
+    <div class="navbar-title">🕵️ Agentic Codenames Arena</div>
     <div class="navbar-links">
         <a href="#" class="nav-link active" data-tab-id="home_id">Home</a>
         <a href="#" class="nav-link" data-tab-id="play_id">Play</a>
