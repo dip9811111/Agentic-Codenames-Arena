@@ -132,7 +132,7 @@ EXAMPLE_GAME_BOARD_HTML = """
             <li><strong style="color: #6c757d;">Beige squares</strong> = Neutral words (innocent bystanders)</li>
             <li><strong style="color: #212529;">Black square</strong> = Killer word (instant loss if touched!)</li>
         </ul>
-        <p><strong>Remember:</strong> Only the <strong>Boss</strong> sees these colors. The <strong>Captain</strong> and <strong>Players</strong> only see the words!</p>
+        <p><strong>Remember:</strong> Only the <strong>Boss</strong> sees these colors (image above). The <strong>Captain</strong> and <strong>Players</strong> only see the words (image below)!</p>
     </div>
 </div>
 """

@@ -14,6 +14,13 @@ with gr.Blocks(fill_width=True) as demo:
                 show_label=True,
                 height=450,
                 elem_id="example_game_board_img",
+            ),
+            gr.Image(
+                "assets/no-color-board.png",
+                label="“Captains' and Players' View",
+                show_label=True,
+                height=450,
+                elem_id="example_game_board_img",
             )
         with gr.Column():
             gr.HTML(EXAMPLE_GAME_RULES_HTML, elem_id="rules_content")
